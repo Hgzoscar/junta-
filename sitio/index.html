@@ -1,7 +1,201 @@
 <!doctype html>
-<html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Muy pronto · La junta de Tom con la redacción</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;font:18px/1.4 system-ui,sans-serif;text-align:center;padding:24px}.atn{display:inline-block;background:#C8102E;color:#fff;font:700 34px/1 "Arial Narrow",sans-serif;padding:6px 14px;letter-spacing:.02em}h1{letter-spacing:.04em;text-transform:uppercase}small{display:block;margin-top:40px;color:#9a9a9a;font-size:12px}</style></head>
-<body><main><span class="atn">ATN</span><h1>Muy pronto</h1><p>La página de la primera junta de Tom con la redacción se está construyendo con Claude.</p>
-<small>Material de ficción con fines educativos. Personajes y empresas de la serie Succession (HBO). Sin afiliación con HBO ni con sus titulares.</small></main></body>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>La primera junta de Tom con la redacción · ATN Noticias</title>
+  <meta name="description" content="Regístrate a la primera junta de Tom Wambsgans con la redacción de ATN y manda tu pregunta.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/gafete-persona.webp" type="image/webp">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <div class="contenedor barra-dentro">
+      <a class="logo" href="#" aria-label="ATN Noticias">
+        <span class="logo-atn">ATN</span><span class="logo-noticias">Noticias</span>
+      </a>
+      <span class="marca-vivo" id="marca-vivo" data-estado="conectando" role="status" aria-live="polite">
+        <span class="marca-punto" aria-hidden="true"></span><span class="marca-texto">Conectando</span>
+      </span>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. Portada -->
+    <section class="portada solo-pagina" aria-labelledby="titulo">
+      <div class="portada-fondo" aria-hidden="true"></div>
+      <div class="contenedor portada-dentro">
+        <div class="portada-texto">
+          <p class="antetitulo">Junta con la redacción</p>
+          <h1 id="titulo">La primera junta de Tom con la redacción</h1>
+          <p class="bajada">Tom Wambsgans, presidente de noticias de ATN, se presenta con su redacción. Trae tu pregunta.</p>
+
+          <p class="fecha" id="fecha-junta"><span class="fecha-dia">Cargando la fecha</span><span class="fecha-hora"></span></p>
+
+          <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva para la junta">
+            <div class="cuenta-celda"><span class="cuenta-n" data-u="d">00</span><span class="cuenta-u">días</span></div>
+            <div class="cuenta-celda"><span class="cuenta-n" data-u="h">00</span><span class="cuenta-u">horas</span></div>
+            <div class="cuenta-celda"><span class="cuenta-n" data-u="m">00</span><span class="cuenta-u">min</span></div>
+            <div class="cuenta-celda"><span class="cuenta-n" data-u="s">00</span><span class="cuenta-u">seg</span></div>
+          </div>
+          <p class="cuenta-fin" id="cuenta-fin" hidden>La junta ya empezó.</p>
+
+          <div class="portada-botones">
+            <a class="boton boton-rojo" href="#registro" id="boton-portada">Registrarme</a>
+            <a class="boton boton-claro" href="#muro">Ver las preguntas</a>
+          </div>
+        </div>
+
+        <div class="gafete-caja" id="gafete-caja">
+          <div class="gafete" id="gafete">
+            <img id="gafete-img" src="img/gafete-persona.webp" width="800" height="480"
+                 alt="Gafete de la junta con la redacción de ATN, modalidad en persona, 10:00 h, hora de Nueva York">
+            <span class="gafete-brillo" aria-hidden="true"></span>
+          </div>
+          <p class="gafete-nota" id="gafete-nota">Tu gafete: en persona</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Contador -->
+    <section class="contador" id="contador" aria-labelledby="contador-titulo">
+      <div class="contenedor contador-dentro">
+        <h2 class="contador-titulo" id="contador-titulo">
+          <span class="contador-pre" id="contador-pre">Ya vienen</span>
+          <span class="contador-n" id="contador-n">·</span>
+          <span class="contador-pos">de la redacción</span>
+        </h2>
+        <p class="contador-cierre" id="cierre-registro"></p>
+      </div>
+    </section>
+
+    <!-- 3. Orden del día -->
+    <section class="seccion solo-pagina" aria-labelledby="orden-titulo">
+      <div class="contenedor">
+        <p class="antetitulo antetitulo-rojo">Lo que va a pasar</p>
+        <h2 id="orden-titulo">Orden del día</h2>
+        <ol class="orden">
+          <li><span class="orden-n">01</span><div><h3>Tom se presenta</h3><p>Quién es y cómo va a trabajar con la redacción.</p></div></li>
+          <li><span class="orden-n">02</span><div><h3>Lo que sigue para ATN</h3><p>Hacia dónde va la cadena.</p></div></li>
+          <li><span class="orden-n">03</span><div><h3>Las preguntas de la redacción</h3><p>Empezando por las más votadas en el muro.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Registro -->
+    <section class="seccion seccion-gris solo-pagina" id="registro" aria-labelledby="registro-titulo">
+      <div class="contenedor angosto">
+        <p class="antetitulo antetitulo-rojo">Aparta tu lugar</p>
+        <h2 id="registro-titulo">Registro</h2>
+
+        <form class="tarjeta formulario" id="form-registro" novalidate>
+          <label class="campo">
+            <span class="campo-et">Nombre completo</span>
+            <input type="text" id="reg-nombre" name="nombre" autocomplete="name" maxlength="80" required placeholder="Como aparece en tu gafete">
+          </label>
+          <label class="campo">
+            <span class="campo-et">Correo</span>
+            <input type="email" id="reg-correo" name="correo" autocomplete="email" inputmode="email" maxlength="120" required placeholder="tu@correo.com">
+          </label>
+
+          <fieldset class="modalidades">
+            <legend class="campo-et">¿Cómo vas a estar?</legend>
+            <label class="modalidad">
+              <input type="radio" name="modalidad" value="En persona" checked>
+              <span class="modalidad-caja">
+                <strong>En persona</strong>
+                <span>Sala de redacción de ATN, Nueva York. Entras con tu gafete de ATN.</span>
+              </span>
+            </label>
+            <label class="modalidad">
+              <input type="radio" name="modalidad" value="En línea">
+              <span class="modalidad-caja">
+                <strong>En línea</strong>
+                <span>Transmisión interna. Tu liga personal llega por correo un día antes.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <p class="aviso" id="registro-aviso" role="alert" aria-live="assertive"></p>
+          <button class="boton boton-rojo boton-ancho" type="submit" id="registro-boton">Registrarme</button>
+        </form>
+
+        <div class="tarjeta listo" id="registro-listo" hidden tabindex="-1">
+          <svg class="listo-marca" viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="listo-circulo" cx="26" cy="26" r="24"/>
+            <path class="listo-palomita" d="M15 27 l7 7 l15 -16"/>
+          </svg>
+          <h3 class="listo-titulo" id="listo-titulo">Tu lugar quedó</h3>
+          <p>En unos minutos te llega la confirmación.</p>
+          <p class="listo-detalle" id="listo-detalle"></p>
+          <a class="boton boton-negro" href="#muro">Manda tu pregunta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Muro -->
+    <section class="seccion muro" id="muro" aria-labelledby="muro-titulo">
+      <div class="contenedor angosto">
+        <div class="muro-cabeza">
+          <div>
+            <p class="antetitulo antetitulo-rojo solo-pagina">Pregunta y vota</p>
+            <h2 id="muro-titulo">Las preguntas de la redacción</h2>
+          </div>
+        </div>
+        <p class="muro-intro solo-pagina">Hasta tres preguntas por persona. En la junta se contestan las más votadas.</p>
+
+        <form class="tarjeta pregunta-form solo-pagina" id="form-pregunta" novalidate>
+          <label class="campo">
+            <span class="campo-et">Tu pregunta para Tom</span>
+            <textarea id="pregunta-texto" name="texto" rows="3" maxlength="200" placeholder="Escribe tu pregunta"></textarea>
+          </label>
+          <div class="pregunta-pie">
+            <span class="pregunta-cuenta" id="pregunta-cuenta" aria-live="polite">0/200</span>
+            <button class="boton boton-negro" type="submit" id="pregunta-boton">Preguntar</button>
+          </div>
+          <p class="aviso" id="pregunta-aviso" role="alert" aria-live="assertive"></p>
+        </form>
+
+        <ol class="muro-lista" id="muro-lista" aria-live="polite"></ol>
+        <p class="muro-vacio" id="muro-vacio" hidden>Todavía no hay preguntas. Manda la primera.</p>
+      </div>
+    </section>
+
+    <!-- 6. El resumen de hoy -->
+    <section class="seccion seccion-gris solo-pagina" id="resumen" aria-labelledby="resumen-titulo">
+      <div class="contenedor angosto">
+        <p class="antetitulo antetitulo-rojo">Cada mañana a las 7:00</p>
+        <h2 id="resumen-titulo">El resumen de hoy</h2>
+        <article class="tarjeta resumen" id="resumen-caja">
+          <p class="resumen-fecha" id="resumen-fecha"></p>
+          <div class="resumen-texto" id="resumen-texto"><p>Cargando el resumen.</p></div>
+          <ul class="resumen-fuentes" id="resumen-fuentes" hidden></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Aviso de privacidad -->
+    <section class="seccion privacidad solo-pagina" id="privacidad" aria-labelledby="privacidad-titulo">
+      <div class="contenedor angosto">
+        <h2 id="privacidad-titulo">Aviso de privacidad</h2>
+        <p>Tus datos los recibe la oficina de Tom Wambsgans en ATN (de práctica). Los usamos solo para confirmar tu registro y mandarte el acceso a la junta. En el muro solo sale tu nombre de pila. No compartimos tus datos con nadie. Para darte de baja, responde "baja" al correo de confirmación.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie solo-pagina">
+    <div class="contenedor">
+      <span class="logo logo-chico"><span class="logo-atn">ATN</span><span class="logo-noticias">Noticias</span></span>
+      <p>Material de ficción con fines educativos. Personajes y empresas de la serie Succession (HBO). Sin afiliación con HBO ni con sus titulares.</p>
+    </div>
+  </footer>
+</body>
 </html>
